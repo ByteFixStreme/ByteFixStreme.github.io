@@ -1,10 +1,11 @@
-window.BFP=window.BFP||{tier:'mid',pr:1.5,static:false};
+window.BFP=window.BFP||{tier:'mid',pr:1.5,pk:.7,fps:0,hover:true};
 /* ByteFix Streme — escenas 3D procedurales (Three.js). BF.initScene('laptop'|'tower', {stage}) */
 (function(){
 const BF=window.BF;
 BF.initScene=function(kind,opts={}){
 const mob=innerWidth<860,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=document.getElementById('gl');
-const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:BFP.tier==='high'&&!mob,powerPreference:BFP.tier==='low'?'low-power':'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,BFP.pr));
+let _g=null;try{const t=document.createElement('canvas');_g=t.getContext('webgl2')||t.getContext('webgl')}catch(e){}if(!_g){cv.style.display='none';BF.noGL=true;return new Proxy({},{get:()=>()=>{}})}
+const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:BFP.tier==='high'&&!mob,powerPreference:BFP.tier==='low'?'low-power':'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,BFP.pr,mob?1.25:1.75));
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,100);C.position.set(0,0,{laptop:10,tower:12.5}[kind]||11);const Z0=C.position.z;
 const acc=new THREE.Color(BF.accent),tgt=new THREE.Color(BF.accent);BF.onAccent=h=>{if(!BF.rainbow)tgt.set(h)};
 const G=new THREE.Group();S.add(G);
@@ -93,7 +94,7 @@ G.rotation.x=.95}
 function globe(){
 const gp=new THREE.Group();gp.rotation.y=78*Math.PI/180;G.add(gp);
 const ll=(la,lo,r=2.2)=>{la*=Math.PI/180;lo*=Math.PI/180;return new THREE.Vector3(r*Math.cos(la)*Math.sin(lo),r*Math.sin(la),r*Math.cos(la)*Math.cos(lo))};
-const N=mob?420:760,pos=new Float32Array(N*3),ga=Math.PI*(3-Math.sqrt(5));
+const N=Math.round((mob?420:760)*BFP.pk),pos=new Float32Array(N*3),ga=Math.PI*(3-Math.sqrt(5));
 for(let i=0;i<N;i++){const y=1-2*i/(N-1),r=Math.sqrt(1-y*y),th=ga*i;pos.set([Math.cos(th)*r*2.2,y*2.2,Math.sin(th)*r*2.2],i*3)}
 const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));const pm=new THREE.PointsMaterial({color:acc,size:.045,transparent:true,opacity:.75});lines.push(pm);gp.add(new THREE.Points(pg,pm));
 gp.add(new THREE.Mesh(new THREE.SphereGeometry(2.12,32,24),new THREE.MeshStandardMaterial({color:0x060c14,metalness:.6,roughness:.5})));
@@ -111,17 +112,17 @@ const rings=[2.3,2.9,3.5].map((r,i)=>{const mt=new THREE.MeshBasicMaterial({colo
 tick=t=>{core.rotation.y=t*.8;core.rotation.x=t*.5;rings.forEach((r,i)=>r.rotation.z=t*(.25+i*.12)*(i%2?-1:1))}}
 ({laptop,tower,shield,ssd,chip,globe,hub}[kind]||hub)();
 // Partículas, luces
-const N=mob?140:380,pa=new Float32Array(N*3);for(let i=0;i<N;i++){const r=3.5+Math.random()*3,a=Math.random()*6.28,b=Math.acos(2*Math.random()-1);pa.set([r*Math.sin(b)*Math.cos(a),r*Math.cos(b)*.7,r*Math.sin(b)*Math.sin(a)],i*3)}
+const N=Math.round((mob?140:380)*BFP.pk),pa=new Float32Array(N*3);for(let i=0;i<N;i++){const r=3.5+Math.random()*3,a=Math.random()*6.28,b=Math.acos(2*Math.random()-1);pa.set([r*Math.sin(b)*Math.cos(a),r*Math.cos(b)*.7,r*Math.sin(b)*Math.sin(a)],i*3)}
 const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pa,3));const parts=new THREE.Points(pg,new THREE.PointsMaterial({color:acc,size:.04,transparent:true,opacity:.8}));S.add(parts);
 S.add(new THREE.AmbientLight(0xffffff,.45));const L=new THREE.PointLight(acc,3,25);L.position.set(3,3,5);S.add(L);const L2=new THREE.PointLight(0x7C5CFF,2,25);L2.position.set(-4,-2,4);S.add(L2);
-function size(){R.setSize(innerWidth,innerHeight,false);const a=innerWidth/innerHeight;C.aspect=a;C.fov=a<1?40+Math.min(14,(1-a)*22):40;C.position.z=Z0*(a<1?1+(1-a)*.55:1);C.updateProjectionMatrix();if(BFP.static)R.render(S,C)}size();if(window.ResizeObserver)new ResizeObserver(size).observe(document.documentElement);else addEventListener('resize',size);addEventListener('pagehide',()=>{S.traverse(o=>{o.geometry&&o.geometry.dispose();o.material&&[].concat(o.material).forEach(m=>m.dispose())});R.dispose()});
+function size(){R.setSize(innerWidth,innerHeight,false);const a=innerWidth/innerHeight;C.aspect=a;C.fov=a<1?40+Math.min(14,(1-a)*22):40;C.position.z=Z0*(a<1?1+(1-a)*.55:1);C.updateProjectionMatrix()}size();if(window.ResizeObserver)new ResizeObserver(size).observe(document.documentElement);else addEventListener('resize',size);addEventListener('pagehide',()=>{S.traverse(o=>{o.geometry&&o.geometry.dispose();o.material&&[].concat(o.material).forEach(m=>m.dispose())});R.dispose()});
 // Arrastrar para rotar
 let dr=0,vel=0,last=0,drag=false;const st=opts.stage||window;
 st.addEventListener('pointerdown',e=>{drag=true;last=e.clientX});addEventListener('pointerup',()=>drag=false);
 addEventListener('pointermove',e=>{if(drag){vel=(e.clientX-last)*.012;dr+=vel;last=e.clientX}});
 let mx=0,my=0;addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 const clk=new THREE.Clock();let sm=0,f=0;
-let sk=0;(function loop(){sk++;if(BFP.static&&sk>4)return;requestAnimationFrame(loop);if(document.hidden)return;if(BFP.tier==='low'&&!BFP.static&&(sk&1))return;
+let lt=0;(function loop(now){requestAnimationFrame(loop);if(document.hidden)return;if(BFP.fps&&now-lt<1000/BFP.fps-2)return;lt=now;
 const t=clk.getElapsedTime();f++;sm+=((BF.prog||0)-sm)*.06;
 if(BF.rainbow)tgt.setHSL((t*.12)%1,.9,.55);acc.lerp(tgt,.08);
 glow.forEach(m=>m.emissive.copy(acc));lines.forEach(m=>m.color.copy(acc));L.color.copy(acc);parts.material.color.copy(acc);

@@ -15,7 +15,7 @@ const br=(side,pts)=>`<div class="br ${side}">${needles()}${pts.map(([l,t,d,c])=
 function tree(){let L='';const cs=['#F5B84B','#E11D2E','#3B82F6','#fff','#FF4FD8'];
 const tiers=[[110,18,52,'#0f5a32'],[110,60,78,'#0d6a38'],[110,112,104,'#0b7a3f']];
 tiers.forEach(([cx,y,w,f])=>{L+=`<path d="M${cx} ${y}L${cx+w} ${y+w*1.05}Q${cx} ${y+w*1.25} ${cx-w} ${y+w*1.05}Z" fill="${f}"/><path d="M${cx-w*.8} ${y+w*.88}Q${cx-w*.4} ${y+w*1.05} ${cx} ${y+w*.98}Q${cx+w*.4} ${y+w*1.05} ${cx+w*.8} ${y+w*.88}" stroke="#f4f8ff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>`});
-for(let i=0;i<26;i++){const y=50+Math.random()*170,half=(y-18)*.62,x=110+rnd(-half,half)*.85;L+=`<circle class="tl" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="2.8" fill="${cs[i%5]}" style="--d:-${rnd(0,3).toFixed(1)}s"/>`}
+for(let i=0;i<26;i++){const y=50+Math.random()*170,half=(y-18)*.62,x=110+rnd(-half,half)*.85;L+=`<circle class="xtl" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="2.8" fill="${cs[i%5]}" style="--d:-${rnd(0,3).toFixed(1)}s"/>`}
 [[84,120,'#E11D2E'],[138,150,'#F5B84B'],[100,190,'#3B82F6'],[148,205,'#E11D2E'],[70,215,'#F5B84B']].forEach(([x,y,c])=>L+=`<circle cx="${x}" cy="${y}" r="7.5" fill="${c}"/><circle cx="${x-2.5}" cy="${y-2.5}" r="2.2" fill="#fff" opacity=".7"/>`);
 const star='M110 -4l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z';
 return`<svg viewBox="-10 -26 240 340"><defs><radialGradient id="sg"><stop offset="0" stop-color="#fff6c4"/><stop offset=".5" stop-color="#F5B84B" stop-opacity=".6"/><stop offset="1" stop-color="#F5B84B" stop-opacity="0"/></radialGradient></defs>
@@ -32,7 +32,7 @@ const snowman=()=>`<svg viewBox="0 0 170 230"><defs><radialGradient id="sn" cx="
 <path d="M48 120L16 96M122 120l32-24M30 104l-8-12M142 104l8-12" stroke="#5b3a22" stroke-width="4" stroke-linecap="round"/></svg>`;
 xm.innerHTML=br('l',[[36,13,0,'#E11D2E'],[56,25,1.4,'#F5B84B'],[74,41,2.6,'#E11D2E']])+br('r',[[36,13,.8,'#E11D2E'],[56,25,2.1,'#16A34A'],[74,41,3.3,'#E11D2E']])+`<div id="xn">${snowman()}</div><div id="xt">${tree()}</div><div id="xf"></div>`;
 document.body.appendChild(xm);
-const T=document.getElementById('xt');if(!RM)for(let i=0;i<(MOB?6:14);i++){const s=document.createElement('i');s.className='sp';s.style.cssText=`left:${rnd(5,95)}%;top:${rnd(0,85)}%;--d:-${rnd(0,3).toFixed(1)}s`;T.appendChild(s)}
+const T=document.getElementById('xt');if(!RM)for(let i=0;i<Math.round((MOB?6:14)*Math.max(.4,window.BFP?BFP.k:1));i++){const s=document.createElement('i');s.className='sp';s.style.cssText=`left:${rnd(5,95)}%;top:${rnd(0,85)}%;--d:-${rnd(0,3).toFixed(1)}s`;T.appendChild(s)}
 T.style.position='absolute';
 /* Guirnalda de luces */
 const xl=document.createElement('div');xl.id='xl';xl.setAttribute('aria-hidden','true');document.body.appendChild(xl);
@@ -58,7 +58,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.btn'))return;for(le
 document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(f)});
 const crystal=(f)=>{c.save();c.translate(f.x,f.y);c.rotate(f.rot);c.strokeStyle=`rgba(244,248,255,${f.a})`;c.lineWidth=1.3;c.shadowColor='rgba(180,220,255,.9)';c.shadowBlur=6;c.beginPath();for(let k=0;k<6;k++){c.rotate(Math.PI/3);c.moveTo(0,0);c.lineTo(0,f.r);c.moveTo(0,f.r*.6);c.lineTo(f.r*.28,f.r*.85);c.moveTo(0,f.r*.6);c.lineTo(-f.r*.28,f.r*.85)}c.stroke();c.restore()};
 let last=performance.now();
-function f(now){if(!run)return;const dt=Math.min((now-last)/16.7,3);last=now;c.clearRect(0,0,W,H);
+function f(now){if(!run)return;if(window.BFP&&BFP.fps&&now-last<1000/BFP.fps-2){requestAnimationFrame(f);return}const dt=Math.min((now-last)/16.7,3);last=now;c.clearRect(0,0,W,H);
 wind+=((mx-.5)*1.4-wind)*.03;const sc=scrollY;
 for(const o of fl){o.y+=o.v*dt;o.x+=(Math.sin(now*.0008+o.p)*.35+wind*(o.z+1)*.5)*dt*(o.z+1)*.6;o.rot+=o.vr*dt;
 if(o.y>H+10){o.y=-10;o.x=rnd(0,W)}if(o.x>W+10)o.x=-10;if(o.x<-10)o.x=W+10;

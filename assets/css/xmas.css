@@ -49,7 +49,7 @@ h1 .ch:first-child::after{content:"";position:absolute;left:-.12em;top:-.34em;wi
 #xn{left:.5vw;width:clamp(90px,12vw,190px);z-index:2}
 #xt svg,#xn svg{display:block;width:100%;height:auto}
 #xf{position:absolute;left:-5%;right:-5%;bottom:-10px;height:56px;z-index:3;background:radial-gradient(60px 26px at 8% 70%,#e9f1ff,transparent 70%),radial-gradient(90px 30px at 28% 80%,#f4f8ff,transparent 70%),radial-gradient(80px 24px at 52% 72%,#dfeaff,transparent 70%),radial-gradient(110px 30px at 76% 82%,#f4f8ff,transparent 70%),radial-gradient(70px 24px at 94% 70%,#e9f1ff,transparent 70%),linear-gradient(to top,#f4f8ff 0,#cfe0ff 35%,transparent);filter:drop-shadow(0 -4px 14px rgba(180,210,255,.45));opacity:.92}
-.tl{animation:tw 2.2s ease-in-out infinite;animation-delay:var(--d)}
+.xtl{animation:tw 2.2s ease-in-out infinite;animation-delay:var(--d)}
 .rays{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
 .star{animation:pls 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes pls{50%{transform:scale(1.18);filter:brightness(1.4)}}
