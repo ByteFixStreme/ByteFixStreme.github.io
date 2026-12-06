@@ -1,8 +1,0 @@
-/* ByteFix Streme — tema por página. main.js anima --accent al navegar; esto evita el parpadeo inicial. */
-:root{--accent-2:#7C5CFF;--radius:16px}
-body[data-page=index],body[data-page=contacto]{--accent:#2DE2C9}
-body[data-page=servicios]{--accent:#7C5CFF;--accent-2:#2DE2C9}
-body[data-page=licencias]{--accent:#F5B84B;--accent-2:#7C5CFF}
-body[data-page=hardware]{--accent:#3AA7FF;--accent-2:#2DE2C9}
-body[data-page=recuperacion]{--accent:#3DFF9A;--accent-2:#3AA7FF}
-body[data-page=proceso]{--accent:#FF4FD8;--accent-2:#7C5CFF}
