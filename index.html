@@ -4,549 +4,61 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ByteFix Streme — Servicios Tecnológicos</title>
-<link rel="icon" href="favicon.ico">
 <meta name="description" content="Reparación de PCs, laptops, recuperación de datos y licencias de software a bajo costo en Ecuador">
 <meta name="keywords" content="Licencias,reparacion,recuperar datos">
 <meta name="google-site-verification" content="AJO-Sm10wW3--MED04CJW-_G68iGISs9PHTAuDEWnXk" />
+<meta property="og:title" content="ByteFix Streme — Servicios Tecnológicos"><meta property="og:description" content="Reparación de PCs, laptops, recuperación de datos y licencias de software a bajo costo en Ecuador"><meta property="og:type" content="website">
+<link rel="icon" href="./favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-<style>
-  :root{
-    --bg:#070b12;
-    --bg-raise:#0f151f;
-    --bg-card:#111a26;
-    --line:rgba(64,224,208,0.16);
-    --line-strong:rgba(64,224,208,0.4);
-    --cyan:#3fe8d6;
-    --amber:#ffb454;
-    --text:#eaf2f2;
-    --text-dim:#7e909a;
-    --danger:#ff6b6b;
-    --radius:14px;
-  }
-
-  *{margin:0;padding:0;box-sizing:border-box;}
-
-  @media (prefers-reduced-motion: reduce){
-    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
-  }
-
-  html{scroll-behavior:smooth;}
-
-  body{
-    font-family:'Inter',sans-serif;
-    background:var(--bg);
-    color:var(--text);
-    overflow-x:hidden;
-    line-height:1.6;
-  }
-
-  .display{font-family:'Chakra Petch',sans-serif;}
-  .mono{font-family:'JetBrains Mono',monospace;}
-
-  a{color:inherit;text-decoration:none;}
-  ul{list-style:none;}
-
-  ::selection{background:var(--cyan);color:#03110f;}
-
-  :focus-visible{
-    outline:2px solid var(--cyan);
-    outline-offset:3px;
-    border-radius:4px;
-  }
-
-
-  .circuit-bg{
-    position:fixed;
-    inset:0;
-    z-index:-2;
-    background:
-      radial-gradient(ellipse 900px 500px at 15% -5%, rgba(64,224,208,0.10), transparent 60%),
-      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(255,180,84,0.06), transparent 55%),
-      var(--bg);
-  }
-
-  .circuit-lines{
-    position:fixed;
-    inset:0;
-    z-index:-1;
-    opacity:0.35;
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size:64px 64px;
-    mask-image:radial-gradient(ellipse 90% 60% at 50% 0%, black 40%, transparent 100%);
-  }
-
-
-  .nav{
-    position:sticky;
-    top:0;
-    z-index:50;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:1.1rem 2rem;
-    background:rgba(7,11,18,0.75);
-    backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--line);
-  }
-
-  .nav-logo{
-    display:flex;
-    align-items:center;
-    gap:0.6rem;
-    font-size:1.25rem;
-    font-weight:700;
-    letter-spacing:0.02em;
-  }
-
-  .nav-logo .dot{
-    width:9px;height:9px;border-radius:50%;
-    background:var(--cyan);
-    box-shadow:0 0 12px var(--cyan);
-    animation:blink 2.4s ease-in-out infinite;
-  }
-
-  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.35;}}
-
-  .nav-links{display:flex;gap:2rem;font-size:0.92rem;color:var(--text-dim);}
-  .nav-links a{position:relative;padding:0.2rem 0;transition:color 0.2s ease;}
-  .nav-links a::after{
-    content:'';position:absolute;left:0;bottom:-2px;width:0;height:1px;
-    background:var(--cyan);transition:width 0.25s ease;
-  }
-  .nav-links a:hover{color:var(--text);}
-  .nav-links a:hover::after{width:100%;}
-
-  @media (max-width:720px){.nav-links{display:none;}}
-
-  .hero{
-    max-width:1100px;
-    margin:0 auto;
-    padding:5.5rem 2rem 4.5rem;
-    text-align:center;
-  }
-
-  .hero-eyebrow{
-    display:inline-flex;
-    align-items:center;
-    gap:0.6rem;
-    font-size:0.78rem;
-    color:var(--cyan);
-    border:1px solid var(--line-strong);
-    padding:0.4rem 1rem;
-    border-radius:999px;
-    margin-bottom:1.8rem;
-    background:rgba(64,224,208,0.05);
-  }
-
-  .hero h1{
-    font-size:clamp(2.4rem,5.5vw,4.2rem);
-    font-weight:700;
-    line-height:1.08;
-    letter-spacing:-0.01em;
-    margin-bottom:1.4rem;
-  }
-
-  .hero h1 .accent{
-    background:linear-gradient(90deg,var(--cyan),var(--amber));
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-    background-clip:text;
-  }
-
-  .hero p{
-    max-width:600px;
-    margin:0 auto 2.4rem;
-    color:var(--text-dim);
-    font-size:1.08rem;
-  }
-
-  .hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem;}
-
-  
-  .terminal{
-    max-width:560px;
-    margin:0 auto;
-    background:var(--bg-raise);
-    border:1px solid var(--line);
-    border-radius:10px;
-    text-align:left;
-    overflow:hidden;
-    box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);
-  }
-  .terminal-bar{
-    display:flex;gap:6px;padding:0.7rem 1rem;
-    border-bottom:1px solid var(--line);
-    background:rgba(255,255,255,0.02);
-  }
-  .terminal-bar span{width:9px;height:9px;border-radius:50%;background:#2a3542;}
-  .terminal-body{padding:1.1rem 1.3rem;font-size:0.85rem;color:var(--cyan);min-height:120px;}
-  .terminal-body .line{opacity:0;animation:reveal-line 0.4s ease forwards;white-space:pre-wrap;}
-  .terminal-body .l1{animation-delay:0.2s;}
-  .terminal-body .l2{animation-delay:1.1s;color:var(--text-dim);}
-  .terminal-body .l3{animation-delay:2.0s;}
-  .terminal-body .l4{animation-delay:2.9s;color:var(--amber);}
-  .cursor{display:inline-block;width:7px;height:14px;background:var(--cyan);vertical-align:middle;animation:blink 1s step-end infinite;margin-left:2px;}
-
-  @keyframes reveal-line{
-    from{opacity:0;transform:translateY(4px);}
-    to{opacity:1;transform:translateY(0);}
-  }
-
-  
-  .btn{
-    display:inline-flex;
-    align-items:center;
-    gap:0.5rem;
-    padding:0.85rem 1.7rem;
-    border-radius:9px;
-    font-weight:600;
-    font-size:0.92rem;
-    border:1px solid transparent;
-    cursor:pointer;
-    position:relative;
-    overflow:hidden;
-    transition:transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-  }
-
-  .btn-primary{
-    background:linear-gradient(90deg,var(--cyan),#2bc9b8);
-    color:#04140f;
-  }
-  .btn-primary:hover{
-    transform:translateY(-2px);
-    box-shadow:0 12px 30px -8px rgba(64,224,208,0.55);
-  }
-
-  .btn-ghost{
-    background:transparent;
-    border-color:var(--line-strong);
-    color:var(--text);
-  }
-  .btn-ghost:hover{
-    background:rgba(64,224,208,0.08);
-    transform:translateY(-2px);
-  }
-
-  .btn-sheen::before{
-    content:'';
-    position:absolute;
-    top:0;left:-60%;
-    width:50%;height:100%;
-    background:linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
-    transform:skewX(-20deg);
-    transition:left 0.6s ease;
-  }
-  .btn-sheen:hover::before{left:130%;}
-
-  .btn-card{
-    width:100%;
-    justify-content:center;
-    margin-top:1.4rem;
-  }
-
-  .social-btn{
-    display:inline-flex;
-    align-items:center;
-    gap:0.5rem;
-    padding:0.75rem 1.4rem;
-    border-radius:9px;
-    border:1px solid var(--line-strong);
-    background:transparent;
-    color:var(--text);
-    font-weight:600;
-    font-size:0.88rem;
-    position:relative;
-    overflow:hidden;
-    transition:transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-  }
-  .social-btn svg{width:17px;height:17px;flex-shrink:0;}
-  .social-btn:hover{
-    background:rgba(64,224,208,0.08);
-    transform:translateY(-2px);
-    box-shadow:0 12px 30px -8px rgba(64,224,208,0.35);
-  }
-
-
-  .section{
-    max-width:1140px;
-    margin:0 auto;
-    padding:4rem 2rem;
-  }
-
-  .section-head{
-    display:flex;
-    align-items:baseline;
-    gap:1rem;
-    margin-bottom:2.4rem;
-    border-bottom:1px solid var(--line);
-    padding-bottom:1.2rem;
-  }
-
-  .section-tag{
-    font-size:0.78rem;
-    color:var(--amber);
-    letter-spacing:0.08em;
-  }
-
-  .section-title{
-    font-size:1.7rem;
-    font-weight:600;
-  }
-
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-    gap:1.5rem;
-  }
-
-
-  .reveal{
-    opacity:0;
-    transform:translateY(28px);
-    transition:opacity 0.7s cubic-bezier(.2,.7,.3,1), transform 0.7s cubic-bezier(.2,.7,.3,1);
-  }
-  .reveal.in{opacity:1;transform:translateY(0);}
-
- 
-  .card{
-    background:var(--bg-card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:1.8rem;
-    position:relative;
-    transition:transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .card:hover{
-    transform:translateY(-6px);
-    border-color:var(--line-strong);
-    box-shadow:0 20px 45px -20px rgba(64,224,208,0.25);
-  }
-
-  .card-icon{
-    width:46px;height:46px;
-    display:flex;align-items:center;justify-content:center;
-    border-radius:10px;
-    background:rgba(64,224,208,0.08);
-    border:1px solid var(--line-strong);
-    font-size:1.3rem;
-    margin-bottom:1.1rem;
-  }
-
-  .card h4{font-size:1.15rem;font-weight:600;margin-bottom:0.6rem;}
-  .card p{color:var(--text-dim);font-size:0.93rem;margin-bottom:1.2rem;}
-
-  .card-price{
-    font-family:'JetBrains Mono',monospace;
-    font-size:1.4rem;
-    color:var(--amber);
-    font-weight:500;
-  }
-  .card-price span{font-size:0.7rem;color:var(--text-dim);font-weight:400;margin-left:0.3rem;}
-
-  .footer{
-    border-top:1px solid var(--line);
-    padding:3rem 2rem 2rem;
-    text-align:center;
-    background:var(--bg-raise);
-  }
-
-  .social-links{
-    display:flex;
-    justify-content:center;
-    gap:0.8rem;
-    flex-wrap:wrap;
-    margin-bottom:1.8rem;
-  }
-
-  .footer-text{color:var(--text-dim);font-size:0.85rem;margin-top:0.3rem;}
-
-
-  .scanline{
-    position:absolute;
-    left:0;right:0;top:0;
-    height:2px;
-    background:linear-gradient(90deg,transparent,var(--cyan),transparent);
-    animation:sweep 3.2s ease-in-out infinite;
-    opacity:0.7;
-  }
-  @keyframes sweep{
-    0%{top:0%;opacity:0;}
-    10%{opacity:0.8;}
-    50%{top:100%;opacity:0.8;}
-    60%{opacity:0;}
-    100%{top:100%;opacity:0;}
-  }
-  .hero-frame{position:relative;}
-
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/base.css">
+<link rel="stylesheet" href="./assets/css/components.css">
+<link rel="stylesheet" href="./assets/css/themes.css">
+<link rel="stylesheet" href="./assets/css/xmas.css">
+<script>var t=sessionStorage.getItem('bf-t');if(t){document.documentElement.classList.add('tr');document.documentElement.style.setProperty('--cvc',t)}</script>
 </head>
-<body>
-
-<div class="circuit-bg"></div>
-<div class="circuit-lines"></div>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 3.5c2.6 2.3 4 5.3 4 8.5s-1.4 6.2-4 8.5c-2.6-2.3-4-5.3-4-8.5s1.4-6.2 4-8.5Z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M7.2 3.6h2.4l1 4.2-1.8 1.1a10 10 0 0 0 5.3 5.3l1.1-1.8 4.2 1v2.4a2 2 0 0 1-2 2C10.7 17.8 6.2 13.3 5.2 6.6a2 2 0 0 1 2-3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
-  </defs>
-</svg>
-
-<nav class="nav">
-  <div class="nav-logo display">
-    <span class="dot"></span>
-    ByteFix Streme
-  </div>
-  <ul class="nav-links">
-    <li><a href="#licencias">Licencias</a></li>
-    <li><a href="#hardware">Hardware</a></li>
-    <li><a href="#otros">Otros servicios</a></li>
-    <li><a href="#contacto">Contacto</a></li>
-  </ul>
-</nav>
-
-<header class="hero hero-frame">
-  <div class="scanline"></div>
-  <div class="hero-eyebrow mono">◉ Diagnóstico y soporte técnico — Ecuador</div>
-  <h1 class="display">Tu equipo, <span class="accent">funcionando</span><br>como el primer día</h1>
-  <p>Reparación de PCs y laptops, recuperación de datos y licencias de software originales, con soporte directo y precios claros.</p>
-  <div class="hero-actions">
-    <a href="#hardware" class="btn btn-primary btn-sheen">Ver servicios</a>
-    <a href="https://wa.me/593992353948?text=¡Hola!%20Vi%20tu%20web%20ByteFix%20Streme%20y%20quiero%20más%20info" class="btn btn-ghost btn-sheen" target="_blank">💬 Escribir por WhatsApp</a>
-  </div>
-
-  <div class="terminal mono">
-    <div class="terminal-bar"><span></span><span></span><span></span></div>
-    <div class="terminal-body">
-      <div class="line l1">&gt; iniciando_diagnostico.exe</div>
-      <div class="line l2">&gt; escaneando componentes... OK</div>
-      <div class="line l3">&gt; hardware: <span style="color:var(--cyan)">estable</span> · software: <span style="color:var(--cyan)">optimizado</span></div>
-      <div class="line l4">&gt; listo para el servicio<span class="cursor"></span></div>
-    </div>
-  </div>
-</header>
-
+<body data-page="index">
+<canvas id="gl" aria-hidden="true"></canvas>
 <main>
-
-  <section class="section" id="licencias">
-    <div class="section-head">
-      <span class="section-tag mono">01 · LICENCIAS</span>
-      <h2 class="section-title display">Licencias de software</h2>
-    </div>
-    <div class="grid">
-      <div class="card reveal">
-        <div class="card-icon">📄</div>
-        <h4>Microsoft Office Temporal</h4>
-        <p>Licencia temporal de Microsoft Office. Perfecta para proyectos cortos y necesidades específicas.</p>
-        <div class="card-price">$8 <span>USD</span></div>
-        <a href="https://wa.me/593992353948?text=¡Hola!%20Vi%20tu%20web%20ByteFix%20Streme%20y%20quiero%20más%20info" class="btn btn-primary btn-sheen btn-card" target="_blank">🛒 Solicitar ahora</a>
-      </div>
-
-      <div class="card reveal">
-        <div class="card-icon">📄</div>
-        <h4>Microsoft Office Permanente</h4>
-        <p>Licencia permanente de Microsoft Office. Acceso de por vida a todas las aplicaciones y actualizaciones.</p>
-        <div class="card-price">$12 <span>USD</span></div>
-        <a href="https://wa.me/593992353948?text=¡Hola!%20Vi%20tu%20web%20ByteFix%20Streme%20y%20quiero%20más%20info" class="btn btn-primary btn-sheen btn-card" target="_blank">🛒 Solicitar ahora</a>
-      </div>
-
-      <div class="card reveal">
-        <div class="card-icon">🪟</div>
-        <h4>Windows 10 / 11 Pro</h4>
-        <p>Licencias de Windows 10 y 11 Pro. Activación garantizada y soporte técnico incluido.</p>
-        <div class="card-price">$7 <span>USD</span></div>
-        <a href="https://wa.me/593992353948?text=¡Hola!%20Vi%20tu%20web%20ByteFix%20Streme%20y%20quiero%20más%20info" class="btn btn-primary btn-sheen btn-card" target="_blank">🛒 Solicitar ahora</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="hardware">
-    <div class="section-head">
-      <span class="section-tag mono">02 · HARDWARE</span>
-      <h2 class="section-title display">Servicios de hardware</h2>
-    </div>
-    <div class="grid">
-      <div class="card reveal">
-        <div class="card-icon">🖥️</div>
-        <h4>Ensamblaje de PC</h4>
-        <p>Ensamblaje profesional de computadoras de escritorio según tus necesidades y presupuesto. Optimización de rendimiento garantizada y activación de licencias de Office y Windows gratis al ensamblar tu PC con nosotros.</p>
-        <div class="card-price">Desde $17 <span>USD</span></div>
-        <a href="https://wa.me/593992353948?text=¡Hola!%20Vi%20tu%20web%20ByteFix%20Streme%20y%20quiero%20más%20info" class="btn btn-primary btn-sheen btn-card" target="_blank">🔧 Solicitar servicio</a>
-      </div>
-
-      <div class="card reveal">
-        <div class="card-icon">💻</div>
-        <h4>Mantenimiento de laptop</h4>
-        <p>Mantenimiento completo y reparación de laptops. Limpieza interna, cambio de pasta térmica y optimización de sistema.</p>
-        <div class="card-price">Desde $10 <span>USD</span></div>
-        <a href="https://wa.me/593992353948?text=¡Hola!%20Vi%20tu%20web%20ByteFix%20Streme%20y%20quiero%20más%20info" class="btn btn-primary btn-sheen btn-card" target="_blank">🔧 Solicitar servicio</a>
-      </div>
-
-      <div class="card reveal">
-        <div class="card-icon">🖥️</div>
-        <h4>Mantenimiento de PC</h4>
-        <p>Diagnóstico y mantenimiento de computadoras de escritorio. Eliminación de virus, optimización y actualización de componentes.</p>
-        <div class="card-price">Desde $12 <span>USD</span></div>
-        <a href="https://wa.me/593992353948?text=¡Hola!%20Vi%20tu%20web%20ByteFix%20Streme%20y%20quiero%20más%20info" class="btn btn-primary btn-sheen btn-card" target="_blank">🔧 Solicitar servicio</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="otros">
-    <div class="section-head">
-      <span class="section-tag mono">03 · OTROS</span>
-      <h2 class="section-title display">Otros servicios</h2>
-    </div>
-    <div class="grid">
-      <div class="card reveal">
-        <div class="card-icon">🛡️</div>
-        <h4>Antivirus y seguridad</h4>
-        <p>Instalación y configuración de antivirus premium. Protección completa contra malware y amenazas digitales.</p>
-        <div class="card-price">Desde $9 <span>USD</span></div>
-        <a href="https://wa.me/593992353948?text=¡Hola!%20Vi%20tu%20web%20ByteFix%20Streme%20y%20quiero%20más%20info" class="btn btn-primary btn-sheen btn-card" target="_blank">🛡️ Solicitar ahora</a>
-      </div>
-
-      <div class="card reveal">
-        <div class="card-icon">💾</div>
-        <h4>Recuperación de datos</h4>
-        <p>Recuperación profesional de datos de discos duros dañados, USB y tarjetas de memoria.</p>
-        <div class="card-price">Desde $5 <span>USD</span></div>
-        <a href="https://wa.me/593992353948?text=¡Hola!%20Vi%20tu%20web%20ByteFix%20Streme%20y%20quiero%20más%20info" class="btn btn-primary btn-sheen btn-card" target="_blank">💾 Solicitar ahora</a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="footer" id="contacto">
-  <div class="social-links">
-    <a href="https://newsolutions1.github.io/NexSolutions1.github.io/" class="social-btn btn-sheen" target="_blank"><svg><use href="#i-globe"/></svg> Página Alterna</a>
-    <a href="https://wa.me/593992353948?text=¡Hola!%20Vi%20tu%20web%20ByteNex%20Solutions%20y%20quiero%20más%20info" class="social-btn btn-sheen" target="_blank"><svg><use href="#i-wa"/></svg> WhatsApp</a>
+<header class="hero">
+  <div>
+    <div class="tag m">◉ Diagnóstico y soporte técnico — Ecuador</div>
+    <h1 class="d" id="h1">Tu equipo, <span class="grad"><br>funcionando</span><br>como el primer <br>día</h1>
+    <p class="sub">Reparación de PCs y laptops, recuperación de datos y licencias de software originales, con soporte directo y precios claros.</p>
+    <div class="acts"><a class="btn p mag" href="#servicios">Ver servicios</a><a class="btn g mag" href="https://wa.me/593992353948?text=¡Hola!%20Vi%20tu%20web%20ByteFix%20Streme%20y%20quiero%20más%20info" target="_blank" rel="noopener">💬 Escribir por WhatsApp</a></div>
+    <div class="term m"><div><span></span><span></span><span></span></div><pre id="tp"></pre></div>
   </div>
-  <p class="footer-text">© 2025 ByteFix Streme — Todos los derechos reservados</p>
-  <p class="footer-text">Soluciones tecnológicas con calidad y confianza</p>
-  <p class="footer-text mono">Founder CEO — L G · CEO — Hector P</p>
-</footer>
-
+  <div id="stage" aria-label="Laptop gamer 3D interactiva"><small class="m"></small></div>
+</header>
+<div class="marq m" aria-hidden="true"><div><span>WINDOWS</span><span>OFFICE</span><span>INTEL</span><span>AMD</span><span>NVIDIA</span><span>SSD</span><span>RAM</span><span>RGB</span><span>DIAGNÓSTICO</span><span>LICENCIAS</span><span>WINDOWS</span><span>OFFICE</span><span>INTEL</span><span>AMD</span><span>NVIDIA</span><span>SSD</span><span>RAM</span><span>RGB</span><span>DIAGNÓSTICO</span><span>LICENCIAS</span></div></div>
+<section class="sec" id="servicios" data-l="Servicios">
+  <div class="sh rv"><h2 class="d">Todo lo que tu equipo necesita</h2><p>Tres áreas, un solo lugar. Elige la que necesitas.</p></div>
+  <div class="cards">
+    <article class="card rv"><div class="ic">🪟</div><h3 class="d">Licencias originales</h3><p>Office temporal y permanente, Windows 10/11 Pro. Activación garantizada.</p><div class="pr">Desde $7 <small>USD</small></div><a class="btn p mag" data-go="licencias">Ver licencias</a></article>
+    <article class="card rv"><div class="ic">🖥️</div><h3 class="d">Hardware</h3><p>Ensamblaje de PC gamer, mantenimiento de laptops y PCs, pasta térmica y optimización.</p><div class="pr">Desde $10 <small>USD</small></div><a class="btn p mag" data-go="hardware">Ver hardware</a></article>
+    <article class="card rv"><div class="ic">💾</div><h3 class="d">Datos y seguridad</h3><p>Recuperación de datos de discos, USB y tarjetas, y antivirus premium.</p><div class="pr">Desde $5 <small>USD</small></div><a class="btn p mag" data-go="recuperacion">Ver recuperación</a></article>
+  </div>
+</section>
+<section class="sec" id="setup" data-l="Setup">
+  <div class="sh rv"><h2 class="d">Personaliza tu setup</h2><p>Elige un color y mira cómo cambia la laptop, las luces y toda la página.</p></div>
+  <div class="pan rv"><div class="sw" id="sw"></div></div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="./assets/js/main.js"></script>
+<script src="./assets/js/scene.js"></script>
+<script src="./assets/js/widgets.js"></script>
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-  });
+BF.splitTitle(document.getElementById('h1'));
+BF.initScene('laptop',{stage:document.getElementById('stage')});
+BF.booted.then(()=>{gsap.from('.tag,.sub,.acts,.term',{opacity:0,y:20,stagger:.12,delay:.5,duration:.7});setTimeout(()=>BF.type(document.getElementById('tp'),['> iniciando_diagnostico.exe','> escaneando computadora... OK','> hardware: estable - software: optimizado','> ¡Listo para el servicio!']),900)});
+const sw=document.getElementById('sw');
+['#2DE2C9','#7C5CFF','#F5B84B','#3AA7FF','#FF4FD8','#3DFF9A'].forEach(c=>{const b=document.createElement('button');b.style.setProperty('--c',c);b.setAttribute('aria-label','Color '+c);b.onclick=()=>{BF.rainbow=false;BF.setAccent(c)};sw.appendChild(b)});
+const rb=document.createElement('button');rb.className='rb';rb.setAttribute('aria-label','Arcoíris');rb.onclick=()=>{BF.rainbow=!BF.rainbow};sw.appendChild(rb);
 </script>
-
+<script src="./assets/js/xmas.js"></script>
 </body>
 </html>
