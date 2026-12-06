@@ -24,3 +24,13 @@ footer{padding-bottom:max(2.5rem,calc(env(safe-area-inset-bottom) + 4.5rem))}
 [data-perf=low] nav,[data-perf=low] .xbadge,[data-perf=low] .card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 @media(prefers-contrast:more){:root{--dim:#c3d0d8}.card,.pan{border-color:rgba(255,255,255,.55)}}
 @media(forced-colors:active){nav,.card,.pan,.btn,.xbadge{border:1px solid CanvasText}.btn:focus-visible,a:focus-visible{outline:2px solid Highlight}}
+
+/* Optimización táctil / equipos modestos: mismo aspecto, menos repintado */
+:is(.touch,[data-perf=low]) body{background-attachment:scroll}
+:is(.touch,[data-perf=low]) :is(nav,.card,.pan,.term,.g,.faq>div,.xbadge){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+:is(.touch,[data-perf=low]) nav{background:rgba(8,16,30,.93)}
+:is(.touch,[data-perf=low]) :is(.card,.pan,.term,.faq>div){background:rgba(10,20,38,.82)}
+:is(.touch,[data-perf=low]) .rv,:is(.touch,[data-perf=low]) h1 .ch{filter:none!important}
+:is(.touch,[data-perf=low]) :is(.or svg,.br svg,#xt){filter:none}
+:is(.touch,[data-perf=low]) .bu{box-shadow:0 0 8px 2px var(--c)}
+:is(.touch,[data-perf=low]) .or{will-change:transform}

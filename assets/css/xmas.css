@@ -1,7 +1,7 @@
 /* ByteFix Streme — capa navideña (xmas.css + xmas.js). Quitar las 2 líneas en cada HTML para volver al diseño anterior. */
 :root{--red:#E11D2E;--green:#16A34A;--amber:#F5B84B;--snow:#F4F8FF;--bg2:#0A1426;--blue:#3B82F6;--violet:#7C5CFF}
 body{background:radial-gradient(ellipse 90% 60% at 50% 0,#0A1426,#05080D 70%) fixed}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(0,0,0,.55))}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(0,0,0,.55));transform:translateZ(0)}
 .d,h1,h2,h3{font-family:Sora,'Space Grotesk',sans-serif;letter-spacing:-.03em}
 h1{font-weight:800}
 main{position:relative;z-index:2}
@@ -26,16 +26,16 @@ h1 .ch:first-child::after{content:"";position:absolute;left:-.12em;top:-.34em;wi
 #stage::after{width:62%;border:2px dotted rgba(59,130,246,.9);box-shadow:0 0 20px rgba(59,130,246,.5);animation:rg 11s linear infinite reverse}
 @keyframes rg{from{transform:translateX(-50%) rotateX(72deg) rotateZ(0)}to{transform:translateX(-50%) rotateX(72deg) rotateZ(360deg)}}
 /* Capa decorativa */
-#xm{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+#xm{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden;contain:layout paint style}
 #xs{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
-#xl{position:fixed;left:0;top:0;width:100%;height:110px;z-index:49;pointer-events:none;animation:sway 7s ease-in-out infinite;transform-origin:50% 0}
+#xl{will-change:transform;position:fixed;left:0;top:0;width:100%;height:110px;z-index:49;pointer-events:none;animation:sway 7s ease-in-out infinite;transform-origin:50% 0}
 #xl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #xl path{fill:none;stroke:#0b0f14;stroke-width:2.2}
 .bu{position:absolute;width:9px;height:14px;margin:-3px 0 0 -4.5px;border-radius:50% 50% 50% 50%/35% 35% 65% 65%;background:currentColor;color:var(--c);box-shadow:0 0 10px 2px var(--c),0 0 24px 5px var(--c);animation:tw 2.4s ease-in-out infinite;animation-delay:var(--d)}
 .bu::before{content:"";position:absolute;left:1.5px;top:-5px;width:6px;height:6px;border-radius:2px;background:#1a1d22}
 .bu.k1{animation-name:ch;animation-duration:1.8s}.bu.k2{animation-name:fd;animation-duration:3.6s}
-@keyframes tw{0%,100%{opacity:1;filter:brightness(1.25)}50%{opacity:.35;filter:brightness(.7)}}
-@keyframes ch{0%,60%,100%{opacity:.25}20%,40%{opacity:1;filter:brightness(1.4)}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes ch{0%,60%,100%{opacity:.25}20%,40%{opacity:1}}
 @keyframes fd{0%,100%{opacity:.4}50%{opacity:1}}
 @keyframes sway{50%{transform:rotate(.35deg)}}
 .br{position:absolute;top:0;width:clamp(190px,24vw,360px);aspect-ratio:3/2.2;z-index:1}
@@ -52,7 +52,7 @@ h1 .ch:first-child::after{content:"";position:absolute;left:-.12em;top:-.34em;wi
 .xtl{animation:tw 2.2s ease-in-out infinite;animation-delay:var(--d)}
 .rays{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
 .star{animation:pls 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes pls{50%{transform:scale(1.18);filter:brightness(1.4)}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pls{50%{transform:scale(1.18)}}
 .sp{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #F5B84B;opacity:0;animation:spk 2.6s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes spk{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
 .wa{z-index:60!important}

@@ -7,6 +7,7 @@ let sc=(cores>=8?2:cores>=4?1:0)+(mem>=8?2:mem>=4?1:0)+(innerWidth>=1024&&!coars
 let tier=sc>=4?'high':sc>=2?'mid':'low';if(slow)tier='low';
 const q=new URLSearchParams(location.search).get('perf');if(q)tier={low:'low',mid:'mid',medium:'mid',high:'high'}[q]||tier;
 const T={high:{k:1,pk:1,pr:1.75,fps:0},mid:{k:.6,pk:.7,pr:1.5,fps:45},low:{k:.25,pk:.45,pr:1,fps:30}}[tier];
+if(coarse&&tier==='mid'){T.pr=1.25;T.fps=30;T.pk=.55}
 window.BFP=Object.assign({tier,rm:RM,slow,coarse,hover},T);
 d.dataset.perf=tier;d.classList.toggle('touch',coarse);d.classList.toggle('hov',hover);
 if(coarse||tier==='low')window.Lenis=null; /* scroll nativo en táctil / perfil bajo */
