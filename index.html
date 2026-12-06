@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ByteFix Streme — Servicios Tecnológicos</title>
+<meta name="description" content="Reparación de PCs, laptops, recuperación de datos y licencias de software a bajo costo en Ecuador">
+<meta name="keywords" content="Licencias,reparacion,recuperar datos">
+<meta name="google-site-verification" content="AJO-Sm10wW3--MED04CJW-_G68iGISs9PHTAuDEWnXk" />
+<meta property="og:title" content="ByteFix Streme — Servicios Tecnológicos"><meta property="og:description" content="Reparación de PCs, laptops, recuperación de datos y licencias de software a bajo costo en Ecuador"><meta property="og:type" content="website">
+<meta name="theme-color" content="#05080D"><meta property="og:locale" content="es_EC">
+<link rel="icon" href="./favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/base.css">
+<link rel="stylesheet" href="./assets/css/components.css">
+<link rel="stylesheet" href="./assets/css/themes.css">
+<link rel="stylesheet" href="./assets/css/xmas.css">
+<link rel="stylesheet" href="./assets/css/responsive.css">
+<script>var t=sessionStorage.getItem('bf-t');if(t){document.documentElement.classList.add('tr');document.documentElement.style.setProperty('--cvc',t)}</script>
+</head>
+<body data-page="index">
+<canvas id="gl" aria-hidden="true"></canvas>
+<main>
+<header class="hero">
+  <div>
+    <div class="tag m">◉ Diagnóstico y soporte técnico — Ecuador</div>
+    <h1 class="d" id="h1">Tu equipo, <span class="grad"><br>funcionando</span><br>como el primer <br>día</h1>
+    <p class="sub">Reparación de PCs y laptops, recuperación de datos y licencias de software originales, con soporte directo y precios claros.</p>
+    <div class="acts"><a class="btn p mag" href="#servicios">Ver servicios</a><a class="btn g mag" href="https://wa.me/593992353948?text=¡Hola!%20Vi%20tu%20web%20ByteFix%20Streme%20y%20quiero%20más%20info" target="_blank" rel="noopener">💬 Escribir por WhatsApp</a></div>
+    <div class="term m"><div><span></span><span></span><span></span></div><pre id="tp"></pre></div>
+  </div>
+  <div id="stage" aria-label="Laptop gamer 3D interactiva"><small class="m"></small></div>
+</header>
+<div class="marq m" aria-hidden="true"><div><span>WINDOWS</span><span>OFFICE</span><span>INTEL</span><span>AMD</span><span>NVIDIA</span><span>SSD</span><span>RAM</span><span>RGB</span><span>DIAGNÓSTICO</span><span>LICENCIAS</span><span>WINDOWS</span><span>OFFICE</span><span>INTEL</span><span>AMD</span><span>NVIDIA</span><span>SSD</span><span>RAM</span><span>RGB</span><span>DIAGNÓSTICO</span><span>LICENCIAS</span></div></div>
+<section class="sec" id="servicios" data-l="Servicios">
+  <div class="sh rv"><h2 class="d">Todo lo que tu equipo necesita</h2><p>Tres áreas, un solo lugar. Elige la que necesitas.</p></div>
+  <div class="cards">
+    <article class="card rv"><div class="ic">🪟</div><h3 class="d">Licencias originales</h3><p>Office temporal y permanente, Windows 10/11 Pro. Activación garantizada.</p><div class="pr">Desde $7 <small>USD</small></div><a class="btn p mag" data-go="licencias">Ver licencias</a></article>
+    <article class="card rv"><div class="ic">🖥️</div><h3 class="d">Hardware</h3><p>Ensamblaje de PC gamer, mantenimiento de laptops y PCs, pasta térmica y optimización.</p><div class="pr">Desde $10 <small>USD</small></div><a class="btn p mag" data-go="hardware">Ver hardware</a></article>
+    <article class="card rv"><div class="ic">💾</div><h3 class="d">Datos y seguridad</h3><p>Recuperación de datos de discos, USB y tarjetas, y antivirus premium.</p><div class="pr">Desde $5 <small>USD</small></div><a class="btn p mag" data-go="recuperacion">Ver recuperación</a></article>
+  </div>
+</section>
+<section class="sec" id="setup" data-l="Setup">
+  <div class="sh rv"><h2 class="d">Personaliza tu setup</h2><p>Elige un color y mira cómo cambia la laptop, las luces y toda la página.</p></div>
+  <div class="pan rv"><div class="sw" id="sw"></div></div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="./assets/js/adapt.js"></script>
+<script src="./assets/js/main.js"></script>
+<script src="./assets/js/scene.js"></script>
+<script src="./assets/js/widgets.js"></script>
+<script>
+BF.splitTitle(document.getElementById('h1'));
+BF.initScene('laptop',{stage:document.getElementById('stage')});
+BF.booted.then(()=>{gsap.from('.tag,.sub,.acts,.term',{opacity:0,y:20,stagger:.12,delay:.5,duration:.7});setTimeout(()=>BF.type(document.getElementById('tp'),['> iniciando_diagnostico.exe','> escaneando computadora... OK','> hardware: estable - software: optimizado','> ¡Listo para el servicio!']),900)});
+const sw=document.getElementById('sw');
+['#2DE2C9','#7C5CFF','#F5B84B','#3AA7FF','#FF4FD8','#3DFF9A'].forEach(c=>{const b=document.createElement('button');b.style.setProperty('--c',c);b.setAttribute('aria-label','Color '+c);b.onclick=()=>{BF.rainbow=false;BF.setAccent(c)};sw.appendChild(b)});
+const rb=document.createElement('button');rb.className='rb';rb.setAttribute('aria-label','Arcoíris');rb.onclick=()=>{BF.rainbow=!BF.rainbow};sw.appendChild(rb);
+</script>
+<script src="./assets/js/xmas.js"></script>
+</body>
+</html>
