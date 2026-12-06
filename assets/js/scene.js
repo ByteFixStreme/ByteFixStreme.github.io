@@ -1,10 +1,11 @@
+window.BFP=window.BFP||{tier:'mid',pr:1.5,static:false};
 /* ByteFix Streme — escenas 3D procedurales (Three.js). BF.initScene('laptop'|'tower', {stage}) */
 (function(){
 const BF=window.BF;
 BF.initScene=function(kind,opts={}){
 const mob=innerWidth<860,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=document.getElementById('gl');
-const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:!mob});R.setPixelRatio(Math.min(devicePixelRatio,mob?1.25:1.75));
-const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,100);C.position.set(0,0,{laptop:10,tower:12.5}[kind]||11);
+const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:BFP.tier==='high'&&!mob,powerPreference:BFP.tier==='low'?'low-power':'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,BFP.pr));
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,100);C.position.set(0,0,{laptop:10,tower:12.5}[kind]||11);const Z0=C.position.z;
 const acc=new THREE.Color(BF.accent),tgt=new THREE.Color(BF.accent);BF.onAccent=h=>{if(!BF.rainbow)tgt.set(h)};
 const G=new THREE.Group();S.add(G);
 const glow=[],lines=[];
@@ -113,14 +114,14 @@ tick=t=>{core.rotation.y=t*.8;core.rotation.x=t*.5;rings.forEach((r,i)=>r.rotati
 const N=mob?140:380,pa=new Float32Array(N*3);for(let i=0;i<N;i++){const r=3.5+Math.random()*3,a=Math.random()*6.28,b=Math.acos(2*Math.random()-1);pa.set([r*Math.sin(b)*Math.cos(a),r*Math.cos(b)*.7,r*Math.sin(b)*Math.sin(a)],i*3)}
 const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pa,3));const parts=new THREE.Points(pg,new THREE.PointsMaterial({color:acc,size:.04,transparent:true,opacity:.8}));S.add(parts);
 S.add(new THREE.AmbientLight(0xffffff,.45));const L=new THREE.PointLight(acc,3,25);L.position.set(3,3,5);S.add(L);const L2=new THREE.PointLight(0x7C5CFF,2,25);L2.position.set(-4,-2,4);S.add(L2);
-function size(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}size();addEventListener('resize',size);
+function size(){R.setSize(innerWidth,innerHeight,false);const a=innerWidth/innerHeight;C.aspect=a;C.fov=a<1?40+Math.min(14,(1-a)*22):40;C.position.z=Z0*(a<1?1+(1-a)*.55:1);C.updateProjectionMatrix();if(BFP.static)R.render(S,C)}size();if(window.ResizeObserver)new ResizeObserver(size).observe(document.documentElement);else addEventListener('resize',size);addEventListener('pagehide',()=>{S.traverse(o=>{o.geometry&&o.geometry.dispose();o.material&&[].concat(o.material).forEach(m=>m.dispose())});R.dispose()});
 // Arrastrar para rotar
 let dr=0,vel=0,last=0,drag=false;const st=opts.stage||window;
 st.addEventListener('pointerdown',e=>{drag=true;last=e.clientX});addEventListener('pointerup',()=>drag=false);
 addEventListener('pointermove',e=>{if(drag){vel=(e.clientX-last)*.012;dr+=vel;last=e.clientX}});
 let mx=0,my=0;addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 const clk=new THREE.Clock();let sm=0,f=0;
-(function loop(){requestAnimationFrame(loop);if(document.hidden)return;
+let sk=0;(function loop(){sk++;if(BFP.static&&sk>4)return;requestAnimationFrame(loop);if(document.hidden)return;if(BFP.tier==='low'&&!BFP.static&&(sk&1))return;
 const t=clk.getElapsedTime();f++;sm+=((BF.prog||0)-sm)*.06;
 if(BF.rainbow)tgt.setHSL((t*.12)%1,.9,.55);acc.lerp(tgt,.08);
 glow.forEach(m=>m.emissive.copy(acc));lines.forEach(m=>m.color.copy(acc));L.color.copy(acc);parts.material.color.copy(acc);

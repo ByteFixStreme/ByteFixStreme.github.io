@@ -11,7 +11,7 @@ BF.WA=WA;BF.accent=cur[2];
 BF.setAccent=h=>{document.documentElement.style.setProperty('--accent',h);BF.accent=h;BF.onAccent&&BF.onAccent(h)};
 const prev=sessionStorage.getItem('bf-acc')||cur[2];BF.setAccent(prev);
 document.body.insertAdjacentHTML('afterbegin',`<div id="bar"></div><div class="cv"></div><div class="cur"></div><nav><a class="logo d" href="./index.html"><b></b>ByteFix Streme</a><ul class="links">${ready.map(p=>`<li><a href="./${p[0]}.html" class="${p[0]===page?'on':''}">${p[1]}</a></li>`).join('')}</ul><button class="bg" aria-label="Abrir menú">☰</button></nav><div class="grid-bg"></div>`);
-document.querySelector('.bg').onclick=()=>document.querySelector('nav').classList.toggle('open');
+/* menú: ver adapt.js */
 const main=document.querySelector('main');
 main.insertAdjacentHTML('beforeend',`<section class="sec"><a class="next card" href="./${nx[0]}.html"><span class="m" style="color:var(--accent)">Siguiente destino</span><h2 class="d">${nx[1]} →</h2></a></section>`);
 document.body.insertAdjacentHTML('beforeend',`<footer><div class="acts"><a class="btn p mag" href="${WA}¡Hola!%20Vi%20tu%20web%20ByteFix%20Streme%20y%20quiero%20más%20info" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn g mag" href="https://newsolutions1.github.io/NexSolutions1.github.io/" target="_blank" rel="noopener">🌐 Página alterna</a></div><p>© 2025 ByteFix Streme — Soluciones tecnológicas con calidad y confianza</p><p class="m">Founder CEO — L G · CEO — Hector P</p></footer><a class="wa" href="${WA}¡Hola!%20Vi%20tu%20web%20ByteFix%20Streme%20y%20quiero%20más%20info" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>`);

@@ -51,7 +51,7 @@ if(RM)return;
 const cv=document.createElement('canvas');cv.id='xs';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
 const c=cv.getContext('2d'),DPR=Math.min(devicePixelRatio||1,2);let W,H,mx=.5,wind=0,fl=[],bs=[],run=true;
 const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;c.setTransform(DPR,0,0,DPR,0,0)};size();addEventListener('resize',size);
-const N=MOB?70:170;
+const N=Math.round(Math.min(220,Math.max(24,W*H/9000))*(window.BFP?BFP.k:1));
 for(let i=0;i<N;i++){const z=i<N*.55?0:i<N*.85?1:2;fl.push({x:rnd(0,W),y:rnd(0,H),z,r:z==0?rnd(.8,1.8):z==1?rnd(1.8,3.2):rnd(4,7.5),v:z==0?rnd(.25,.5):z==1?rnd(.6,1):rnd(1,1.6),p:rnd(0,6.28),a:z==0?.45:z==1?.75:.9,rot:rnd(0,6.28),vr:rnd(-.02,.02)})}
 addEventListener('mousemove',e=>{mx=e.clientX/W},{passive:true});
 document.addEventListener('click',e=>{if(!e.target.closest('.btn'))return;for(let i=0;i<14;i++){const a=rnd(0,6.28),s=rnd(1.5,4.5);bs.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1.5,l:1,r:rnd(1.5,3.5)})}});
